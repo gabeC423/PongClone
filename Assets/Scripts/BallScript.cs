@@ -3,6 +3,7 @@ using System.Data;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 
 // Main class:
@@ -93,12 +94,10 @@ public class BallScript : MonoBehaviour
             if (lastPaddleHit == RightPaddle)
             {
                 ballBody.velocity = new Vector2(-maxVelocity, ballVelocityY);
-                Debug.Log(ballBody.velocity.x);
             }
             else if (lastPaddleHit == LeftPaddle)
             {
                 ballBody.velocity = new Vector2(maxVelocity, ballVelocityY);
-                Debug.Log(ballBody.velocity.x);
             }
             
         }
@@ -153,6 +152,8 @@ public class BallScript : MonoBehaviour
         if (scoreManager.GetHighestScore() == gameMode)
         {
             Debug.Log("GAME!");
+            scoreManager.ResetScores();
+            SceneManager.LoadScene("GameOverScene");
         }    
     }
 }

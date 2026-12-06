@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ModeSelect.unity
     guid: fa9ddd2e67cb49b43badfebfc5fb211f
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: 04921037151ffd64b9e7658d01afc0e4
   m_configObjects: {}

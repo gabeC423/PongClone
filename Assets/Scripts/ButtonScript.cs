@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
+using Unity.VisualScripting;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,6 +11,7 @@ using UnityEngine.UI;
 public class ButtonScript : MonoBehaviour
 {
     public Button UnlimitedScoreButton, FirstToTenButton, FirstToFiveButton;
+    public int currentMaxScore;
     // Start is called before the first frame update
     void Start()
     {
@@ -34,26 +38,42 @@ public class ButtonScript : MonoBehaviour
         if (mode == "Unlimited")
         {
             SceneManager.LoadScene("GameScene");
+            currentMaxScore = -1;
         }
         else if (mode == "TEN")
         {
             GameValues.maxScore = 10;
             SceneManager.LoadScene("GameScene");
-            Debug.Log("MODE: 10");
+            currentMaxScore = 10;
         }
         else if (mode == "FIVE")
         {
             GameValues.maxScore = 5;
             SceneManager.LoadScene("GameScene");
-            Debug.Log("MODE: 5");
+            currentMaxScore = 5;
         }
     }
 
     // Function to exit the game when exit button is clicked.
     public void ExitGame()
     {
-        Debug.Log("Quit");
         UnityEditor.EditorApplication.isPlaying = false;
         Application.Quit();
+    }
+
+    public void ExitToTitle()
+    {
+        SceneManager.LoadScene("TitleScreen");
+    }
+
+    public void ReplayGame()
+    {
+        if (currentMaxScore == 5 || currentMaxScore == 10)
+        {
+            GameValues.maxScore = currentMaxScore;
+        }
+        SceneManager.LoadScene("GameScene");
+        Debug.Log("Mode: " + GameValues.maxScore);
+
     }
 }

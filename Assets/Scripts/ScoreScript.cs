@@ -42,4 +42,10 @@ public class ScoreScript : MonoBehaviour
     {
         return Mathf.Max(scoreL, scoreR);
     }
+
+    public void ResetScores()
+    {
+        scoreR = 0;
+        scoreL = 0;
+    }
 }
