@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
@@ -13,6 +12,8 @@ public class ScoreScript : MonoBehaviour
     public TMP_Text leftScore;
     int scoreL = 0;
     int scoreR = 0;
+    public static String winner = "X";
+    public TMP_Text winnerText;
 
     // Start is called before the first frame update
     void Start()
@@ -23,7 +24,19 @@ public class ScoreScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (scoreR > scoreL)
+        {
+            winner = "Right";
+        }
+        else if (scoreL > scoreR)
+        {
+            winner = "Left";
+        }
+
+        Debug.Log(winner);
+
+        winnerText.text = winner + " Player Wins!";
+
     }
 
     public void updateLeftScore()
@@ -48,4 +61,5 @@ public class ScoreScript : MonoBehaviour
         scoreR = 0;
         scoreL = 0;
     }
+
 }

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using Unity.VisualScripting;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +11,7 @@ public class ButtonScript : MonoBehaviour
 {
     public Button UnlimitedScoreButton, FirstToTenButton, FirstToFiveButton;
     public int currentMaxScore;
+    public GameObject pauseCanvas;
     // Start is called before the first frame update
     void Start()
     {
@@ -57,7 +57,6 @@ public class ButtonScript : MonoBehaviour
     // Function to exit the game when exit button is clicked.
     public void ExitGame()
     {
-        UnityEditor.EditorApplication.isPlaying = false;
         Application.Quit();
     }
 
@@ -75,5 +74,14 @@ public class ButtonScript : MonoBehaviour
         SceneManager.LoadScene("GameScene");
         Debug.Log("Mode: " + GameValues.maxScore);
 
+    }
+
+    public void ResumeGame()
+    {
+        pauseCanvas.SetActive(false);
+        Time.timeScale = 1f;
+        GameValues.isPaused = false;
+
+        
     }
 }

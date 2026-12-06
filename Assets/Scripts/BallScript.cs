@@ -24,7 +24,7 @@ public class BallScript : MonoBehaviour
     Vector2 startPositionLP;
     Vector2 startPositionRP;
     Vector2 startPositionBall; 
-    
+    public GameObject pauseScreen;
 
     // Start is called before the first frame update
     void Start()
@@ -40,11 +40,20 @@ public class BallScript : MonoBehaviour
     void Update()
     {
         CheckScore();
+
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            pauseScreen.SetActive(true);
+            GameValues.isPaused = true;
+            Time.timeScale = 0f;
+
+        }
     }
     
     // Calculate the velocity of the ball on the Y-axis after hitting a paddle:
     private float calcVerticalVelocity(float ballPosY, float surfacePosY, BoxCollider2D surface)
     {
+
         float surfaceHeight = surface.bounds.size.y;
         float collisionPointY = ballPosY - surfacePosY;
         float normPosition = collisionPointY / (surfaceHeight/2);
